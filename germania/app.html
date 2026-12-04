@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Germania – Geschichte vor Ort</title>
+<meta name="description" content="Germania führt dich zu den Orten der deutschen Geschichte. Vor Ort einchecken, Karten sammeln.">
+<style>
+  body{font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;max-width:520px;margin:48px auto;padding:0 24px;line-height:1.6;color:#ece6da;background:#12100d;text-align:center}
+  h1{font-size:1.7rem;letter-spacing:.3em;color:#e0b354;font-weight:500;margin-bottom:.2rem}
+  .zeile{font-style:italic;margin-top:0}
+  a.knopf{display:block;margin:18px auto;padding:14px 18px;border-radius:12px;background:#e0b354;color:#12100d;text-decoration:none;font-weight:600;max-width:320px}
+  h2{font-size:1rem;letter-spacing:.12em;text-transform:uppercase;color:#e0b354;font-weight:500;margin-top:2.4rem}
+  #android a{color:#e0b354}
+  body.android #apple{display:none}
+  nav{margin-top:3rem;font-size:.85rem} nav a{color:#9c9486}
+</style>
+</head>
+<body>
+<h1>GERMANIA</h1>
+<p class="zeile">Geschichte dort erleben, wo sie geschrieben wurde</p>
+<p>An echten Orten einchecken, Karten sammeln, Spuren folgen: über 380 Orte in ganz Deutschland. Kostenlos, ohne Konto.</p>
+<a class="knopf" id="apple" href="https://apps.apple.com/de/app/id6840903569">Im App Store laden</a>
+<div id="android">
+<h2>Android</h2>
+<p>Für Android ist Germania in Kürze verfügbar.</p>
+<p>Du willst vorab als Alpha-Tester dabei sein? Melde dich beim Entwickler:<br>
+Kevin Pfistner · <a href="mailto:kevin.pfistner@web.de?subject=Germania%20%E2%80%93%20Alpha-Test%20Android">kevin.pfistner@web.de</a></p>
+</div>
+<nav><a href="datenschutz.html">Datenschutz</a> · <a href="impressum.html">Impressum</a></nav>
+<script>
+// Leitet je nach Gerät in den passenden Store. ?k=<kürzel> nennt die
+// gescannte Werbekarte; es geht nur als Kampagnenname an den Store.
+// Die Seite selbst speichert und zählt nichts.
+(function () {
+  var APPLE = 'https://apps.apple.com/de/app/id6840903569';
+  // Sobald Germania bei Google Play veröffentlicht ist: Adresse eintragen.
+  var PLAY = '';
+  var k = (new URLSearchParams(location.search).get('k') || '').replace(/[^a-z0-9-]/g, '').slice(0, 24);
+  var apple = APPLE + (k ? '?ct=karte-' + k : '');
+  document.getElementById('apple').href = apple;
+  if (PLAY) {
+    var p = document.getElementById('android');
+    p.innerHTML = '';
+    var a = document.createElement('a');
+    a.className = 'knopf';
+    a.href = PLAY + (k ? '&referrer=' + encodeURIComponent('utm_source=karte&utm_campaign=' + k) : '');
+    a.textContent = 'Bei Google Play laden';
+    p.appendChild(a);
+  }
+  var ua = navigator.userAgent || '';
+  var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  if (ios) location.replace(apple);
+  else if (/Android/.test(ua) && PLAY) location.replace(document.querySelector('#android a').href);
+  // Android vor der Veröffentlichung: nur den Hinweis zeigen, nicht den App Store
+  else if (/Android/.test(ua)) document.body.classList.add('android');
+})();
+</script>
+</body>
+</html>
