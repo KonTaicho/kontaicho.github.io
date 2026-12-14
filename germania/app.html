@@ -39,7 +39,8 @@ Kevin Pfistner · <a href="mailto:kevin.pfistner@web.de?subject=Germania%20%E2%8
   // Sobald Germania bei Google Play veröffentlicht ist: Adresse eintragen.
   var PLAY = '';
   var k = (new URLSearchParams(location.search).get('k') || '').replace(/[^a-z0-9-]/g, '').slice(0, 24);
-  var apple = APPLE + (k ? '?ct=karte-' + k : '');
+  // Kampagnen-Link in Apples Form: pt ist die Anbieter-Kennung aus App Store Connect
+  var apple = k ? 'https://apps.apple.com/app/apple-store/id6840903569?pt=129386163&ct=karte-' + k + '&mt=8' : APPLE;
   document.getElementById('apple').href = apple;
   if (PLAY) {
     var p = document.getElementById('android');
