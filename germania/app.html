@@ -4,71 +4,63 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Germania – Geschichte vor Ort</title>
-<meta name="description" content="Germania führt dich zu den Orten der deutschen Geschichte. Vor Ort einchecken, Karten sammeln.">
+<!-- Nur eine Weiche, kein eigener Inhalt: Diese Adresse steht im QR-Code der
+     gedruckten Karten und muss deshalb bleiben. Die Seite zur App ist
+     https://kontaicho.github.io/germania/ (store/webseite/). -->
+<link rel="canonical" href="https://kontaicho.github.io/germania/">
 <!-- Vorschaukarte, wenn der Link geteilt wird (WhatsApp, X und andere) -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Germania">
 <meta property="og:title" content="Germania – Geschichte vor Ort">
 <meta property="og:description" content="Über 500 Dome, Burgen, Klöster und Schlösser. Vor Ort einchecken, Karten sammeln, Spuren folgen.">
-<meta property="og:url" content="https://kontaicho.github.io/germania/app">
+<meta property="og:url" content="https://kontaicho.github.io/germania/">
 <meta property="og:image" content="https://kontaicho.github.io/germania/vorschau.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="675">
 <meta property="og:locale" content="de_DE">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://kontaicho.github.io/germania/vorschau.jpg">
+<noscript><meta http-equiv="refresh" content="0; url=./"></noscript>
 <style>
-  body{font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;max-width:520px;margin:48px auto;padding:0 24px;line-height:1.6;color:#ece6da;background:#12100d;text-align:center}
-  h1{font-size:1.7rem;letter-spacing:.3em;color:#e0b354;font-weight:500;margin-bottom:.2rem}
-  .zeile{font-style:italic;margin-top:0}
-  a.knopf{display:block;margin:18px auto;padding:14px 18px;border-radius:12px;background:#e0b354;color:#12100d;text-decoration:none;font-weight:600;max-width:320px}
-  h2{font-size:1rem;letter-spacing:.12em;text-transform:uppercase;color:#e0b354;font-weight:500;margin-top:2.4rem}
-  #android a{color:#e0b354}
-  .trailer a{color:#e0b354}
-  body.android #apple{display:none}
-  nav{margin-top:3rem;font-size:.85rem} nav a{color:#9c9486}
+  body{font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;margin:48px 24px;color:#ece6da;background:#12100d;text-align:center}
+  a{color:#e0b354}
+  /* Nur zu sehen, wenn die Weiterleitung ausbleibt. */
+  p{opacity:0;animation:zeigen .3s 2s forwards}
+  @keyframes zeigen{to{opacity:1}}
 </style>
 </head>
 <body>
-<h1>GERMANIA</h1>
-<p class="zeile">Geschichte dort erleben, wo sie geschrieben wurde</p>
-<p>An echten Orten einchecken, Karten sammeln, Spuren folgen: über 500 Orte in ganz Deutschland. Kostenlos, ohne Konto.</p>
-<a class="knopf" id="apple" href="https://apps.apple.com/de/app/id6840903569">Im App Store laden</a>
-<p class="trailer"><a href="https://youtu.be/NEuUGDqyO_U">Trailer ansehen (YouTube, anderthalb Minuten)</a></p>
-<div id="android">
-<h2>Android</h2>
-<p>Für Android ist Germania in Kürze verfügbar.</p>
-<p>Du willst vorab als Alpha-Tester dabei sein? Melde dich beim Entwickler:<br>
-Kevin Pfistner · <a href="mailto:kevin.pfistner@web.de?subject=Germania%20%E2%80%93%20Alpha-Test%20Android">kevin.pfistner@web.de</a></p>
-</div>
-<nav><a href="datenschutz.html">Datenschutz</a> · <a href="impressum.html">Impressum</a></nav>
+<p><a id="apple" href="https://apps.apple.com/de/app/id6840903569">Im App Store laden</a></p>
+<p><a href="./">Mehr über Germania</a></p>
 <script>
-// Leitet je nach Gerät in den passenden Store. ?k=<kürzel> nennt die
-// gescannte Werbekarte; es geht nur als Kampagnenname an den Store.
-// Die Seite selbst speichert und zählt nichts.
+// iPhone und iPad: gleich in den App Store. Alle anderen: auf die Seite zur App.
+// ?k=<kürzel> nennt die gescannte Werbekarte; es geht nur als Kampagnenname an
+// den Store. Die Seite selbst speichert und zählt nichts.
 (function () {
-  var APPLE = 'https://apps.apple.com/de/app/id6840903569';
   // Sobald Germania bei Google Play veröffentlicht ist: Adresse eintragen.
   var PLAY = '';
   var k = (new URLSearchParams(location.search).get('k') || '').replace(/[^a-z0-9-]/g, '').slice(0, 24);
   // Kampagnen-Link in Apples Form: pt ist die Anbieter-Kennung aus App Store Connect
-  var apple = k ? 'https://apps.apple.com/app/apple-store/id6840903569?pt=129386163&ct=karte-' + k + '&mt=8' : APPLE;
-  document.getElementById('apple').href = apple;
-  if (PLAY) {
-    var p = document.getElementById('android');
-    p.innerHTML = '';
-    var a = document.createElement('a');
-    a.className = 'knopf';
-    a.href = PLAY + (k ? '&referrer=' + encodeURIComponent('utm_source=karte&utm_campaign=' + k) : '');
-    a.textContent = 'Bei Google Play laden';
-    p.appendChild(a);
-  }
+  var apple = k ? 'https://apps.apple.com/app/apple-store/id6840903569?pt=129386163&ct=karte-' + k + '&mt=8' : 'https://apps.apple.com/de/app/id6840903569';
   var ua = navigator.userAgent || '';
   var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
-  if (ios) location.replace(apple);
-  else if (/Android/.test(ua) && PLAY) location.replace(document.querySelector('#android a').href);
-  // Android vor der Veröffentlichung: nur den Hinweis zeigen, nicht den App Store
-  else if (/Android/.test(ua)) document.body.classList.add('android');
+  if (ios) {
+    // Wer aus dem App Store nach Safari zurückkehrt, soll die Seite zur App
+    // sehen, nicht diese Weiche. Die Adresse ist dafür schon umgestellt: Auch
+    // wenn Safari den Tab neu lädt, kommt die Seite und nicht noch einmal der
+    // App Store.
+    history.replaceState(null, '', './');
+    var weg = false;
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState === 'hidden') weg = true;
+      else if (weg) location.replace('./');
+    });
+    window.addEventListener('pageshow', function (e) { if (e.persisted) location.replace('./'); });
+    document.getElementById('apple').href = apple;
+    location.replace(apple);
+  }
+  else if (/Android/.test(ua) && PLAY) location.replace(PLAY + (k ? '&referrer=' + encodeURIComponent('utm_source=karte&utm_campaign=' + k) : ''));
+  else location.replace('./');
 })();
 </script>
 </body>
