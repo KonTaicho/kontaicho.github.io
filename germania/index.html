@@ -40,11 +40,11 @@
   "video": {
     "@type": "VideoObject",
     "name": "Germania – Geschichte vor Ort",
-    "description": "Der Film zur App: Orte der deutschen Geschichte besuchen und Karten sammeln.",
+    "description": "Der Film zur App: Orte der deutschen Geschichte besuchen, Karten aufdecken, Spuren folgen, Schätze finden und zu Hause weiterspielen.",
     "thumbnailUrl": "https://kontaicho.github.io/germania/film.webp",
     "contentUrl": "https://kontaicho.github.io/germania/film.mp4",
-    "uploadDate": "2026-12-26T18:00:00+01:00",
-    "duration": "PT45S"
+    "uploadDate": "2026-12-27T23:50:00+01:00",
+    "duration": "PT1M15S"
   }
 }
 </script>
@@ -87,7 +87,7 @@
 <p class="zeile">Geschichte vor Ort</p>
 <!-- Der Film liegt hier und nicht bei YouTube: keine fremden Skripte, keine Einwilligung.
      preload="none": Vor dem Tippen lädt nur das Standbild. -->
-<div class="film"><video src="film.mp4" poster="film.webp" width="1280" height="720" preload="none" controls playsinline aria-label="Film über Germania, 45 Sekunden">
+<div class="film"><video src="film.mp4" poster="film.webp" width="1280" height="720" preload="none" controls playsinline aria-label="Film über Germania, 75 Sekunden">
 <track kind="subtitles" src="film-de.vtt" srclang="de" label="Deutsch">
 <track kind="subtitles" src="film-en.vtt" srclang="en" label="English">
 </video></div>
@@ -97,8 +97,8 @@
 (function () {
   var film = document.querySelector('.film video'), knopf = document.createElement('button');
   knopf.type = 'button';
-  knopf.setAttribute('aria-label', 'Film abspielen, 45 Sekunden');
-  knopf.innerHTML = '<svg viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="36" fill="#12100d" fill-opacity=".78" stroke="#e0b354" stroke-width="2.5"/><path d="M30 23.5v29L54 38z" fill="#e0b354"/></svg><span aria-hidden="true">0:45</span>';
+  knopf.setAttribute('aria-label', 'Film abspielen, 75 Sekunden');
+  knopf.innerHTML = '<svg viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="36" fill="#12100d" fill-opacity=".78" stroke="#e0b354" stroke-width="2.5"/><path d="M30 23.5v29L54 38z" fill="#e0b354"/></svg><span aria-hidden="true">1:15</span>';
   film.controls = false;
   film.parentNode.appendChild(knopf);
   function weg() { film.controls = true; if (knopf.parentNode) knopf.remove(); }
